@@ -1,0 +1,9 @@
+{
+  "name": "npc-dpa-compliance",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reusable Philippine Data Privacy Act (RA 10173) docs, Cursor rules, skills, and privacy gates.",
+  "scripts": {
+    "privacy-check": "node ./scripts/verify-privacy-gates.js"
+  }
+}

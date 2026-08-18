@@ -1,0 +1,58 @@
+---
+description: Enforces compliance with the Philippine Data Privacy Act (RA 10173) and NPC circulars when handling personal data (names, emails, phone numbers).
+alwaysApply: true
+---
+
+# Philippine Data Privacy Act (RA 10173) & NPC Compliance Rules
+
+Every code change must comply with the **Philippine Data Privacy Act of 2012 (RA 10173)**, **NPC Circular 2023-06 (Security of Personal Data)**, and **NPC Advisory 2023-01 (Deceptive Design Patterns)**.
+
+---
+
+## 1. Zero Raw PII in Logs & Telemetry
+Never log raw Personal Information (PII) including `email`, `phoneNumber`, `firstName`, `lastName`, or complete user/record objects in `console.log`, `console.warn`, `console.error`, crash handlers, or telemetry.
+
+```typescript
+// ❌ BAD
+console.log('Processed user:', user);
+console.error(`Failed sending to ${user.email}`);
+
+// ✅ GOOD
+console.log('Processed user ID:', user.id);
+console.error(`Failed sending to ${maskEmail(user.email)}`);
+```
+
+---
+
+## 2. Storage Encryption at Rest
+Personal data must never be saved in unencrypted plaintext on devices, local storage, or databases.
+
+- Keep encryption keys in a hardware-backed store or KMS.
+- Encrypt names, emails, and phone numbers (or the record that contains them) before writing to disk.
+
+---
+
+## 3. Data Minimization & Proportionality
+Only collect, parse, and retain fields that are strictly necessary for the declared purpose.
+
+- Validate format (E.164 phones, RFC-valid emails).
+- Normalize input (trim whitespace, lowercase emails).
+- Do not collect Sensitive Personal Information (government IDs, birthdates, health records) unless mandated and covered by an approved PIA.
+
+---
+
+## 4. Mandatory Data Subject Rights
+Every feature that stores personal data must support RA 10173 Section 16:
+
+1. **Erasure:** Delete a single record and wipe all product personal data.
+2. **Rectification:** Edit/update contact fields.
+3. **Portability:** Export JSON or CSV.
+4. **Informed:** Keep the in-app privacy notice aligned with actual collection.
+
+---
+
+## 5. No Deceptive Design Patterns
+Pursuant to **NPC Advisory 2023-01**:
+- Equal visual prominence for "Accept" and "Decline".
+- No pre-checked boxes for optional collection or marketing.
+- Consent must be unbundled, explicit, and freely given.
