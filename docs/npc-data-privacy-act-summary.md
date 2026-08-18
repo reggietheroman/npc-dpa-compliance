@@ -31,7 +31,7 @@ The DPA applies extraterritorially:
 | **Sensitive Personal Information (SPI)** | Information about an individual's race, ethnic origin, marital status, age, color, religious/philosophical affiliations, health, education, genetics, sexual life, offenses/proceedings, government-issued IDs (e.g. SSS, GSIS, passport), or tax returns. | Do not collect unless required and covered by a PIA and a lawful basis |
 | **Personal Information Controller (PIC)** | A person or organization that controls the collection, holding, processing, or use of personal information. | The organization operating the product |
 | **Personal Information Processor (PIP)** | Any natural or juridical person to whom a personal information controller may outsource the processing of personal data. | Cloud, analytics, email, SMS, or hosting vendors |
-| **Data Subject** | An individual whose personal information is processed. | Users, customers, attendees, employees |
+| **Data Subject** | An individual whose personal information is processed. | Users, customers, employees |
 | **Processing** | Any operation performed upon personal data including collection, recording, organization, storage, updating, retrieval, consultation, use, consolidation, blocking, erasure, or destruction. | Forms, imports, APIs, local/remote storage, search, export, delete |
 
 ---
